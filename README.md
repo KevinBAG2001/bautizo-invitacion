@@ -23,7 +23,7 @@ Todo el texto, fechas, banderas y rutas de medios viven en un solo archivo:
 
 **`js/config.js`**
 
-Ahí están familia, horarios, RSVP, línea del tiempo, audio, sección de regalos y la experiencia del sobre.
+Ahí están familia, horarios, RSVP, línea del tiempo, audio, sección de regalos, la **carta** (`carta.parrafos`, cita bíblica, texto del padrino) y la experiencia del sobre. Los bloques marcados con **✏️ EDITABLE** en comentarios son los que mamá y papá pueden personalizar con más calidez.
 
 ---
 
