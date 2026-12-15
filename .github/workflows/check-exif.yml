@@ -1,0 +1,31 @@
+name: Verificar EXIF GPS en imágenes
+
+on:
+  pull_request:
+    paths:
+      - '**.jpg'
+      - '**.jpeg'
+      - '**.JPG'
+      - '**.JPEG'
+      - '**.png'
+      - '**.PNG'
+      - '**.webp'
+      - '**.WEBP'
+  push:
+    branches: [main]
+    paths:
+      - '**.jpg'
+      - '**.jpeg'
+      - 'assets/**'
+
+jobs:
+  exif-gps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar ExifTool
+        run: sudo apt-get update && sudo apt-get install -y libimage-exiftool-perl
+
+      - name: Fallar si hay coordenadas GPS en imágenes del repo
+        run: bash scripts/check-gps-exif.sh
