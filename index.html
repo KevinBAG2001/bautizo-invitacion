@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Invitación al Bautizo y Primer Año de Zoé Dionne — 13 de febrero de 2027." />
+    <meta name="theme-color" content="#e8dfd0" />
+
+  <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:url" content="https://kevinbag2001.github.io/bautizo-invitacion/" />
+    <meta property="og:title" content="Bautizo y Primer Año — Zoé Dionne" />
+    <meta
+      property="og:description"
+      content="Con alegría te invitamos a celebrar el Bautizo y Primer Año de Zoé Dionne. Sábado 13 de febrero de 2027."
+    />
+    <meta property="og:image" content="https://kevinbag2001.github.io/bautizo-invitacion/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ilustración vintage — invitación al Bautizo y Primer Año" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bautizo y Primer Año — Zoé Dionne" />
+    <meta
+      name="twitter:description"
+      content="Con alegría te invitamos a celebrar el Bautizo y Primer Año de Zoé Dionne."
+    />
+    <meta name="twitter:image" content="https://kevinbag2001.github.io/bautizo-invitacion/assets/og-image.png" />
+
+    <title>Bautizo y Primer Año — Zoé Dionne</title>
+    <link rel="icon" href="./assets/illustrations/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="./css/styles.css" as="style" />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+
+    <div id="sobre-apertura" class="sobre-apertura" hidden aria-hidden="true">
+      <div class="sobre-apertura__inner">
+        <div class="sobre" role="presentation">
+          <div class="sobre__cuerpo">
+            <div class="sobre__sello" aria-hidden="true"></div>
+            <p class="sobre__etiqueta" id="sobre-etiqueta"></p>
+            <p class="sobre__hint" id="sobre-hint"></p>
+          </div>
+          <div class="sobre__solapa" aria-hidden="true"></div>
+        </div>
+        <button type="button" class="btn btn--sobre" id="btn-abrir-sobre"></button>
+      </div>
+    </div>
+
+    <div class="audio-toggle-wrap">
+      <button
+        type="button"
+        id="btn-audio"
+        class="btn-audio"
+        aria-pressed="false"
+        aria-label="Reproducir música ambiente"
+        hidden
+      >
+        <span class="btn-audio__icon" aria-hidden="true"></span>
+        <span class="btn-audio__text" id="btn-audio-text"></span>
+      </button>
+    </div>
+
+    <main id="contenido-principal" class="pagina">
+      <header class="hero" id="hero">
+        <div class="hero__ornamento hero__ornamento--top" aria-hidden="true"></div>
+        <p class="hero__pre" id="hero-saludo"></p>
+        <h1 class="hero__titulo">
+          <span class="hero__celebracion" id="hero-celebracion"></span>
+          <span class="hero__nombre" id="hero-nombre"></span>
+        </h1>
+        <p class="hero__fecha" id="hero-fecha"></p>
+        <p class="hero__familia" id="hero-familia"></p>
+        <p class="hero__frase" id="hero-frase"></p>
+        <div class="hero__ornamento hero__ornamento--bottom" aria-hidden="true"></div>
+      </header>
+
+      <section class="seccion seccion--cuenta" id="cuenta-regresiva" aria-labelledby="titulo-cuenta">
+        <h2 id="titulo-cuenta" class="seccion__titulo">Faltan</h2>
+        <div class="cuenta" id="cuenta-regresiva-grid" role="timer" aria-live="polite">
+          <div class="cuenta__unidad"><span class="cuenta__num" id="cd-dias">—</span><span class="cuenta__lbl">días</span></div>
+          <div class="cuenta__unidad"><span class="cuenta__num" id="cd-horas">—</span><span class="cuenta__lbl">horas</span></div>
+          <div class="cuenta__unidad"><span class="cuenta__num" id="cd-min">—</span><span class="cuenta__lbl">min</span></div>
+          <div class="cuenta__unidad"><span class="cuenta__num" id="cd-seg">—</span><span class="cuenta__lbl">seg</span></div>
+        </div>
+      </section>
+
+      <section class="seccion" id="linea-tiempo" aria-labelledby="titulo-linea" hidden>
+        <h2 id="titulo-linea" class="seccion__titulo"></h2>
+        <p class="seccion__sub" id="sub-linea"></p>
+        <ol class="timeline" id="timeline-list"></ol>
+      </section>
+
+      <section class="seccion seccion--eventos" id="eventos" aria-labelledby="titulo-eventos">
+        <h2 id="titulo-eventos" class="seccion__titulo">Programa del día</h2>
+        <div class="eventos-grid">
+          <article class="evento tarjeta" id="card-misa">
+            <h3 class="evento__tipo" id="misa-etiqueta"></h3>
+            <p class="evento__hora" id="misa-hora"></p>
+            <p class="evento__lugar" id="misa-lugar"></p>
+            <p class="evento__dir" id="misa-dir"></p>
+            <div class="evento__acciones">
+              <a class="btn btn--secundario" id="misa-mapa" href="#" target="_blank" rel="noopener noreferrer">Ver en mapa</a>
+              <button type="button" class="btn btn--texto" id="misa-cal-google">Google Calendar</button>
+              <a class="btn btn--texto" id="misa-cal-ics" href="#" download>Descargar .ics</a>
+            </div>
+          </article>
+          <article class="evento tarjeta" id="card-recepcion">
+            <h3 class="evento__tipo" id="recepcion-etiqueta"></h3>
+            <p class="evento__hora" id="recepcion-hora"></p>
+            <p class="evento__lugar" id="recepcion-lugar"></p>
+            <p class="evento__dir" id="recepcion-dir"></p>
+            <div class="evento__acciones">
+              <a class="btn btn--secundario" id="recepcion-mapa" href="#" target="_blank" rel="noopener noreferrer">Ver en mapa</a>
+              <button type="button" class="btn btn--texto" id="recepcion-cal-google">Google Calendar</button>
+              <a class="btn btn--texto" id="recepcion-cal-ics" href="#" download>Descargar .ics</a>
+            </div>
+          </article>
+        </div>
+        <p class="vestimenta"><strong>Código de vestimenta:</strong> <span id="vestimenta-texto"></span></p>
+      </section>
+
+      <section class="seccion seccion--regalos" id="regalos" hidden aria-labelledby="titulo-regalos">
+        <h2 id="titulo-regalos" class="seccion__titulo"></h2>
+        <p id="regalos-texto"></p>
+        <p id="regalos-nota"></p>
+        <a class="btn btn--primario" id="regalos-enlace" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+      </section>
+
+      <section class="seccion seccion--rsvp" id="rsvp" aria-labelledby="titulo-rsvp">
+        <h2 id="titulo-rsvp" class="seccion__titulo">Confirma tu asistencia</h2>
+        <p class="rsvp__limite">Favor de confirmar antes del <span id="rsvp-limite"></span>.</p>
+
+        <div id="rsvp-aviso-firebase" class="aviso aviso--info" role="status" hidden></div>
+
+        <form id="form-rsvp" class="form-rsvp" novalidate>
+          <div class="campo">
+            <label for="rsvp-nombre">Nombre completo</label>
+            <input type="text" id="rsvp-nombre" name="nombre" autocomplete="name" required maxlength="120" />
+          </div>
+          <div class="campo">
+            <label for="rsvp-pases">Número de pases</label>
+            <input type="number" id="rsvp-pases" name="pases" min="1" max="10" value="1" required />
+            <p class="campo__ayuda" id="rsvp-pases-ayuda"></p>
+          </div>
+          <fieldset class="campo">
+            <legend>¿A qué asistirás?</legend>
+            <label class="radio"><input type="radio" name="asistencia" value="ambos" checked /> Misa y recepción</label>
+            <label class="radio"><input type="radio" name="asistencia" value="misa" /> Solo misa</label>
+            <label class="radio"><input type="radio" name="asistencia" value="recepcion" /> Solo recepción</label>
+            <label class="radio"><input type="radio" name="asistencia" value="no" /> No podré asistir</label>
+          </fieldset>
+          <div class="campo">
+            <label for="rsvp-mensaje">Mensaje opcional</label>
+            <textarea id="rsvp-mensaje" name="mensaje" maxlength="500" rows="3" placeholder="Unas palabras para la familia…"></textarea>
+          </div>
+          <button type="submit" class="btn btn--primario" id="btn-rsvp-enviar">Enviar confirmación</button>
+          <p id="rsvp-estado" class="form-estado" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="rsvp__nota-intencion" id="intencion-oracion" hidden>
+          Si lo deseas, puedes incluir una intención de oración en tu mensaje. Con cariño, la leeremos en familia.
+        </p>
+      </section>
+
+      <footer class="pie">
+        <p class="pie__firma" id="pie-firma"></p>
+        <p class="pie__padres" id="pie-padres"></p>
+        <p class="pie__padrino" id="pie-padrino"></p>
+      </footer>
+    </main>
+
+    <audio id="audio-ambiente" preload="none" loop hidden></audio>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

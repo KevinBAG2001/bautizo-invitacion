@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Generador de enlaces — uso local</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 36rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        line-height: 1.5;
+      }
+      label {
+        display: block;
+        margin-top: 1rem;
+        font-weight: 600;
+      }
+      input,
+      textarea {
+        width: 100%;
+        font: inherit;
+        padding: 0.4rem;
+      }
+      button {
+        margin-top: 1rem;
+        padding: 0.5rem 1rem;
+      }
+      output {
+        display: block;
+        margin-top: 1rem;
+        white-space: pre-wrap;
+        background: #f4f4f4;
+        padding: 0.75rem;
+      }
+      .nota {
+        font-size: 0.9rem;
+        color: #555;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Enlaces personalizados</h1>
+    <p class="nota">
+      Herramienta para uso local (abre este archivo en tu computadora). No incluye secretos; solo arma URLs
+      públicas con <code>?invitado=</code> y <code>?pases=</code>.
+    </p>
+
+    <label for="base">URL base del sitio</label>
+    <input
+      id="base"
+      type="url"
+      value="https://kevinbag2001.github.io/bautizo-invitacion/"
+    />
+
+    <label for="invitado">Nombre del invitado</label>
+    <input id="invitado" type="text" placeholder="María López" />
+
+    <label for="pases">Pases</label>
+    <input id="pases" type="number" min="1" max="10" value="2" />
+
+    <button type="button" id="generar">Generar enlace</button>
+    <output id="resultado" aria-live="polite"></output>
+
+    <label for="lote">Lista en lote (nombre,pases por línea)</label>
+    <textarea id="lote" rows="6" placeholder="María López,2&#10;Juan Pérez,4"></textarea>
+    <button type="button" id="lote-btn">Generar lista</button>
+    <output id="lote-out" aria-live="polite"></output>
+
+    <script>
+      const paramInvitado = 'invitado';
+      const paramPases = 'pases';
+
+      function buildLink(base, nombre, pases) {
+        const url = new URL(base.endsWith('/') ? base : base + '/');
+        url.searchParams.set(paramInvitado, nombre.trim());
+        url.searchParams.set(paramPases, String(pases));
+        return url.toString();
+      }
+
+      document.getElementById('generar').addEventListener('click', () => {
+        const base = document.getElementById('base').value;
+        const nombre = document.getElementById('invitado').value;
+        const pases = document.getElementById('pases').value || '1';
+        document.getElementById('resultado').textContent = buildLink(base, nombre, pases);
+      });
+
+      document.getElementById('lote-btn').addEventListener('click', () => {
+        const base = document.getElementById('base').value;
+        const lines = document.getElementById('lote').value.split(/\n/).filter(Boolean);
+        const out = lines
+          .map((line) => {
+            const [nombre, pases = '1'] = line.split(',');
+            return buildLink(base, nombre, pases);
+          })
+          .join('\n');
+        document.getElementById('lote-out').textContent = out;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /rsvps/{rsvpId} {
+      allow create: if validRsvp(request.resource.data);
+      allow read, update, delete: if false;
+    }
+  }
+}
+
+function validRsvp(data) {
+  return data.keys().hasOnly(['nombre', 'pases', 'mensaje', 'asistencia', 'createdAt'])
+    && data.nombre is string
+    && data.nombre.size() > 0
+    && data.nombre.size() <= 120
+    && data.pases is int
+    && data.pases >= 1
+    && data.pases <= 10
+    && data.mensaje is string
+    && data.mensaje.size() <= 500
+    && data.asistencia is string
+    && data.asistencia in ['misa', 'recepcion', 'ambos', 'no']
+    && data.createdAt == request.time;
+}
