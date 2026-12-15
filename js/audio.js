@@ -1,38 +1,72 @@
 import CONFIG from './config.js';
 import { setText } from './utils.js';
 
+let audioEl = null;
+let toggleBtn = null;
+let userInteracted = false;
+
+function getAudio() {
+  return document.getElementById('audio-ambiente');
+}
+
+function updateUi(playing) {
+  if (!toggleBtn) return;
+  toggleBtn.classList.toggle('is-playing', playing);
+  toggleBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  toggleBtn.setAttribute(
+    'aria-label',
+    playing ? CONFIG.audio.etiquetaPausa : CONFIG.audio.etiquetaPlay,
+  );
+  setText(
+    document.getElementById('btn-audio-text'),
+    playing ? CONFIG.audio.etiquetaPausa : CONFIG.audio.etiquetaPlay,
+  );
+}
+
+/** Llamado al abrir el sobre: gesto explícito del invitado. */
+export async function tryPlayAmbientFromOpen() {
+  const src = CONFIG.audio.src?.trim();
+  if (!src || !CONFIG.audio.iniciarAlAbrirSobre) return;
+
+  audioEl = getAudio();
+  if (!audioEl) return;
+
+  audioEl.src = src;
+  userInteracted = true;
+
+  if (toggleBtn) toggleBtn.hidden = false;
+
+  try {
+    await audioEl.play();
+    updateUi(true);
+  } catch {
+    updateUi(false);
+  }
+}
+
 export function initAudio() {
   const src = CONFIG.audio.src?.trim();
-  const audio = document.getElementById('audio-ambiente');
-  const btn = document.getElementById('btn-audio');
-  const btnText = document.getElementById('btn-audio-text');
+  audioEl = getAudio();
+  toggleBtn = document.getElementById('btn-audio');
 
-  if (!src || !audio || !btn) return;
+  if (!audioEl || !toggleBtn) return;
 
-  audio.src = src;
-  btn.hidden = false;
-  setText(btnText, CONFIG.audio.etiquetaPlay);
-
-  let userArmed = false;
-
-  function updateUi(playing) {
-    btn.classList.toggle('is-playing', playing);
-    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-    btn.setAttribute(
-      'aria-label',
-      playing ? CONFIG.audio.etiquetaPausa : CONFIG.audio.etiquetaPlay,
-    );
-    setText(btnText, playing ? CONFIG.audio.etiquetaPausa : CONFIG.audio.etiquetaPlay);
+  if (!src) {
+    toggleBtn.hidden = true;
+    return;
   }
 
-  btn.addEventListener('click', async () => {
-    userArmed = true;
+  audioEl.src = src;
+  toggleBtn.hidden = true;
+
+  toggleBtn.addEventListener('click', async () => {
+    userInteracted = true;
     try {
-      if (audio.paused) {
-        await audio.play();
+      if (audioEl.paused) {
+        await audioEl.play();
         updateUi(true);
       } else {
-        audio.pause();
+        audioEl.pause();
         updateUi(false);
       }
     } catch {
@@ -40,7 +74,7 @@ export function initAudio() {
     }
   });
 
-  audio.addEventListener('pause', () => {
-    if (userArmed) updateUi(false);
+  audioEl.addEventListener('pause', () => {
+    if (userInteracted) updateUi(false);
   });
 }

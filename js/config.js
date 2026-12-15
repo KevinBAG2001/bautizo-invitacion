@@ -10,22 +10,26 @@ export const CONFIG = {
     absoluteUrl: 'https://kevinbag2001.github.io/bautizo-invitacion/',
     title: 'Bautizo y Primer Año — Zoé Dionne',
     description:
-      'Con alegría te invitamos al Bautizo y Primer Año de Zoé Dionne. Sábado 13 de febrero de 2027.',
+      'Con el corazón en la mano, Wendy y Kevin te invitan al Bautizo y Primer Año de Zoé Dionne. Sábado 13 de febrero de 2027.',
   },
 
   bebe: {
     nombreCompleto: 'Zoé Dionne Austria Ortiz',
+    /** Nombre para tipografía manuscrita en el hero */
+    nombreDisplay: 'Zoé Dionne',
     celebracion: 'Bautizo y Primer Año',
+    inicialSello: 'Z',
   },
 
   familia: {
     papa: 'Kevin Bryan Austria Galvan',
     mama: 'Wendy Areli Ortiz Bautista',
+    /** Cómo firmamos la carta (primeros nombres) */
+    firmaCorta: 'Wendy y Kevin',
     padrino: 'Juan José Ortiz Bautista',
   },
 
   evento: {
-    /** ISO local Mexico City — sábado 13 feb 2027 00:00 */
     fechaIso: '2027-02-13',
     fechaTexto: 'sábado 13 de febrero de 2027',
     zonaHoraria: 'America/Mexico_City',
@@ -34,7 +38,7 @@ export const CONFIG = {
 
   lugares: {
     misa: {
-      etiqueta: 'Misa',
+      etiqueta: 'Santa Misa',
       hora: '11:00',
       horaTexto: '11:00 h',
       mapaUrl: 'https://maps.app.goo.gl/XbTr93fcST8R8TtC9',
@@ -57,9 +61,7 @@ export const CONFIG = {
 
   rsvp: {
     fechaLimiteTexto: 'miércoles 13 de enero de 2027',
-    /** Máximo de pases si no viene ?pases= en la URL */
     pasesDefaultMax: 4,
-    /** Tope absoluto del formulario (sanitizado) */
     pasesAbsolutoMax: 10,
     coleccionFirestore: 'rsvps',
   },
@@ -67,10 +69,13 @@ export const CONFIG = {
   personalizacion: {
     paramInvitado: 'invitado',
     paramPases: 'pases',
-    saludoSinNombre: 'Querida familia y amigos',
+    /** ✏️ EDITABLE: saludo sin nombre en la URL */
+    saludoSinNombre: 'Querida familia y amigos,',
+    /** ✏️ EDITABLE: con ?invitado= ; {nombre} se reemplaza de forma segura */
+    saludoConNombre: 'Querido(a) {nombre},',
+    aperturaConNombre: 'Esta carta es para ti, {nombre}',
   },
 
-  /** Lluvia de sobres / mesa de regalos — oculto por defecto */
   regalos: {
     habilitado: false,
     titulo: 'Mesa de regalos',
@@ -81,33 +86,54 @@ export const CONFIG = {
   },
 
   /**
-   * Línea del tiempo del primer año — ilustraciones por defecto.
-   * Para fotos opcionales: `fotosHabilitadas: true` y rutas relativas en cada hito.
-   * No subas fotos que identifiquen el rostro del bebé; ver README (privacidad).
+   * ✏️ EDITABLE: textos de la carta (párrafos cortos, tono cálido).
+   * Los hitos de la línea del tiempo también están en `lineaTiempo.hitos`.
    */
+  carta: {
+    introduccion: 'desde nuestro hogar en Pachuca, con el alma contenta:',
+    /** Cada string es un párrafo */
+    parrafos: [
+      'Hace un año llegaste y nos cambiaste la vida por completo. No sabíamos que el mundo podía volverse tan luminoso en tan poco espacio, ni que el cansancio podía sentirse tan liviano cuando te abrazamos.',
+      'Has crecido entre caricias, oraciones y muchas risas compartidas. Hoy celebramos tu primer año y, con fe profunda, tu bautismo: el día en que te recibimos en la Iglesia como hijita de Dios, sellada con el amor de Él y de quienes te rodean.',
+      'Queremos vivir este momento contigo. Tu presencia en la misa y en la recepción significaría un abrazo más para Zoé y para nosotros.',
+    ],
+    /** ✏️ EDITABLE */
+    padrino:
+      'Nuestro padrino, Juan José Ortiz Bautista, camina con nosotros en esta bendición y nos recuerda que en la familia y en la fe nunca estamos solos.',
+    citaBiblica: {
+      texto: 'Dejen que los niños vengan a mí; no se lo impidan, porque el reino de Dios pertenece a los que son como ellos.',
+      referencia: 'Marcos 10, 14 (NTV)',
+    },
+    despedida: 'Con amor inmenso,',
+  },
+
   lineaTiempo: {
     habilitada: true,
     fotosHabilitadas: false,
     titulo: 'Su primer año',
-    subtitulo: 'Pequeños recuerdos en el camino',
+    subtitulo: 'Tres latidos en el camino de nuestra Zoé',
+    /** ✏️ EDITABLE: textos de cada hito */
     hitos: [
       {
-        mes: 'Nacimiento',
-        texto: 'Una luz nueva iluminó nuestro hogar.',
+        mes: 'El día que llegó',
+        texto:
+          'Un febrero de milagros: llegó Zoé y el silencio de la casa se llenó de promesas.',
         ilustracion: 'assets/illustrations/hito-nacimiento.svg',
         foto: '',
         fotoAlt: '',
       },
       {
-        mes: '6 meses',
-        texto: 'Sonrisas, abrazos y muchos descubrimientos.',
+        mes: 'A los seis meses',
+        texto:
+          'Descubrió el mundo con sus manitas; nosotros descubrimos, otra vez, el valor de lo sencillo.',
         ilustracion: 'assets/illustrations/hito-6meses.svg',
         foto: '',
         fotoAlt: '',
       },
       {
-        mes: 'Primer año',
-        texto: 'Celebramos con gratitud este regalo de Dios.',
+        mes: 'Su primer “1”',
+        texto:
+          'Un año de gracia. Pronto sellamos su bautismo: fe y fiesta en el mismo abrazo.',
         ilustracion: 'assets/illustrations/hito-primer-ano.svg',
         foto: '',
         fotoAlt: '',
@@ -116,24 +142,30 @@ export const CONFIG = {
   },
 
   audio: {
-    /** Archivo local (relativo). Vacío = sin pista hasta que agregues un MP3 sin derechos de autor. */
     src: '',
-    etiquetaPlay: 'Reproducir música ambiente',
-    etiquetaPausa: 'Pausar música ambiente',
+    etiquetaPlay: 'Música suave',
+    etiquetaPausa: 'Silenciar música',
+    /** Se activa al abrir el sobre (gesto explícito del invitado) */
+    iniciarAlAbrirSobre: true,
   },
 
   apertura: {
-    /** Experiencia inicial: sobre vintage */
     habilitada: true,
-    tituloSobre: 'Estás invitado',
-    textoSobre: 'Toca para abrir',
-    botonAbrir: 'Abrir invitación',
+    tituloSobre: 'Una carta para ti',
+    textoSobre: 'Toca el sello para abrir',
+    botonAbrir: 'Abrir la invitación',
+    botonAccesoReduced: 'Entrar a la invitación',
+    notaMusica: 'La música ambiente, si la agregamos, comenzará al abrir el sobre.',
   },
 
+  /** Textos menores en secciones */
   frases: {
-    bendicion:
-      'Pedimos tu compañía en este día tan especial, en el que celebramos la fe y el primer año de nuestra pequeña.',
-    despedida: 'Con cariño,',
+    cuentaTitulo: 'Nuestro gran día se acerca',
+    eventosTitulo: 'Programa del día',
+    rsvpIntro:
+      'Confírmanos con el corazón tranquilo; así podremos recibirte como mereces.',
+    intencionOracion:
+      'Si lo deseas, deja una intención de oración en tu mensaje. La leeremos en familia, con gratitud.',
   },
 };
 

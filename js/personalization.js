@@ -1,14 +1,24 @@
 import CONFIG from './config.js';
 import { readPersonalizationParams, setText } from './utils.js';
 
+function formatSaludo(template, nombre) {
+  return template.replace(/\{nombre\}/g, nombre);
+}
+
 export function applyPersonalization() {
   const { invitado, maxPases } = readPersonalizationParams();
+  const { personalizacion, apertura } = CONFIG;
 
   const saludo = invitado
-    ? `Querido(a) ${invitado}`
-    : CONFIG.personalizacion.saludoSinNombre;
+    ? formatSaludo(personalizacion.saludoConNombre, invitado)
+    : personalizacion.saludoSinNombre;
 
   setText(document.getElementById('hero-saludo'), saludo);
+
+  const sobreHint = document.getElementById('sobre-hint');
+  if (sobreHint && invitado) {
+    setText(sobreHint, formatSaludo(personalizacion.aperturaConNombre, invitado));
+  }
 
   const nombreInput = document.getElementById('rsvp-nombre');
   const pasesInput = document.getElementById('rsvp-pases');
@@ -23,13 +33,13 @@ export function applyPersonalization() {
     if (Number(pasesInput.value) > maxPases) {
       pasesInput.value = String(maxPases);
     }
-    if (Number(pasesInput.min) < 1) pasesInput.min = '1';
+    pasesInput.min = '1';
   }
 
   if (ayuda) {
     ayuda.textContent =
       maxPases < CONFIG.rsvp.pasesAbsolutoMax
-        ? `Esta invitación incluye hasta ${maxPases} pase${maxPases === 1 ? '' : 's'}.`
+        ? `Tu invitación incluye hasta ${maxPases} pase${maxPases === 1 ? '' : 's'}.`
         : `Máximo ${maxPases} pases por confirmación.`;
   }
 
