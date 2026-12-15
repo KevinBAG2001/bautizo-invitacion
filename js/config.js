@@ -38,8 +38,9 @@ export const CONFIG = {
       hora: '11:00',
       horaTexto: '11:00 h',
       mapaUrl: 'https://maps.app.goo.gl/XbTr93fcST8R8TtC9',
-      nombre: 'Misa',
-      direccion: '',
+      nombre: 'Parroquia y Santuario del Señor de la Divina Misericordia',
+      direccion:
+        'De Las Cigüeñas 101, Villas de Pachuca, 42083 Pachuca de Soto, Hgo.',
       calendarioTitulo: 'Misa — Bautizo de Zoé Dionne',
     },
     recepcion: {
@@ -47,8 +48,9 @@ export const CONFIG = {
       hora: '14:30',
       horaTexto: '14:30 h',
       mapaUrl: 'https://maps.app.goo.gl/Z3RAsiXRJtTQq3ry9',
-      nombre: 'Salón de recepción',
-      direccion: '',
+      nombre: 'Ainhara Eventos',
+      direccion:
+        'Lindero Durazno 218, Santa Matilde, 42083 Pachuca de Soto, Hgo.',
       calendarioTitulo: 'Recepción — Bautizo y Primer Año de Zoé',
     },
   },
