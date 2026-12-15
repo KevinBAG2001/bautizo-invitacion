@@ -8,7 +8,7 @@ Sitio estático en español (es-MX) con tema vintage: sobre de apertura, cuenta 
 
 ## Qué debes hacer tú (checklist)
 
-1. **GitHub Pages** — en el repo: *Settings → Pages → Build and deployment*: origen **GitHub Actions** (el workflow `.github/workflows/deploy-pages.yml` publica al hacer merge a `main`).
+1. **GitHub Pages** — en el repo: [Settings → Pages](https://github.com/KevinBAG2001/bautizo-invitacion/settings/pages) → *Build and deployment* → origen **GitHub Actions**. El workflow `.github/workflows/deploy-pages.yml` publica cada push a `main`. Si el primer run falló en *Setup Pages*, activa Pages ahí (o deja que el workflow lo intente con `enablement`) y luego en *Actions* → *Deploy GitHub Pages* → **Run workflow**.
 2. **Firebase (gratis, Spark)** — crear proyecto, activar Firestore, pegar config en `js/firebase-config.js`, desplegar `firestore.rules` (abajo).
 3. **Nombres de lugares** — si conoces el título exacto del templo o salón, edita `lugares.misa` / `lugares.recepcion` en `js/config.js` (los enlaces de Maps ya están).
 4. **Audio opcional** — MP3 sin copyright en `assets/audio/` y ruta en `js/config.js`.
